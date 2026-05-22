@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>渣男绝缘体女主测试</title>
+  <style>
+    :root {
+      --cream: #f8efe6;
+      --cream-2: #fff9f0;
+      --rose: #d9a7a7;
+      --rose-deep: #b9797f;
+      --mauve: #b6a3ad;
+      --sage: #aeb9a3;
+      --clay: #c6a08d;
+      --ink: #4f4244;
+      --muted: #8c7779;
+      --glass: rgba(255, 255, 255, 0.48);
+      --glass-strong: rgba(255, 255, 255, 0.66);
+      --line: rgba(255, 255, 255, 0.72);
+      --shadow: 0 24px 60px rgba(155, 111, 115, 0.22);
+      --radius-xl: 34px;
+      --radius-lg: 26px;
+      --ease: cubic-bezier(.22, .9, .28, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(217, 167, 167, .42), transparent 28%),
+        radial-gradient(circle at 92% 16%, rgba(174, 185, 163, .46), transparent 29%),
+        radial-gradient(circle at 38% 92%, rgba(198, 160, 141, .34), transparent 31%),
+        linear-gradient(145deg, #fbefe5 0%, #f7e8df 42%, #ece4d6 100%);
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: max(18px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .app::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.34), rgba(255,255,255,0) 46%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.12) 0 1px, transparent 1px 18px);
+      pointer-events: none;
+    }
+
+    .petal {
+      position: fixed;
+      width: 190px;
+      height: 190px;
+      border-radius: 48% 52% 45% 55%;
+      filter: blur(1px);
+      opacity: .42;
+      z-index: -1;
+      animation: float 10s var(--ease) infinite alternate;
+    }
+
+    .petal.one {
+      left: -72px;
+      top: 13%;
+      background: rgba(217, 167, 167, .36);
+    }
+
+    .petal.two {
+      right: -82px;
+      bottom: 8%;
+      background: rgba(174, 185, 163, .36);
+      animation-delay: -3s;
+    }
+
+    .shell {
+      width: min(100%, 470px);
+      min-height: min(760px, calc(100svh - 36px));
+      position: relative;
+      display: grid;
+      align-items: center;
+    }
+
+    .screen {
+      width: 100%;
+      display: none;
+      opacity: 0;
+      transform: translateY(16px) scale(.985);
+      transition: opacity .42s var(--ease), transform .42s var(--ease);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .screen.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(150deg, rgba(255,255,255,.72), rgba(255,255,255,.34));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(130deg, rgba(255,255,255,.65), transparent 38%, rgba(255,255,255,.24));
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      padding: 34px 24px 30px;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-self: center;
+      margin-bottom: 24px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 999px;
+      background: rgba(255,255,255,.34);
+      color: var(--rose-deep);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      box-shadow: 0 12px 28px rgba(185, 121, 127, .13);
+      position: relative;
+      z-index: 1;
+    }
+
+    h1,
+    h2,
+    p {
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: clamp(36px, 10vw, 52px);
+      line-height: 1.08;
+      letter-spacing: 0;
+      color: #5a4649;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      margin: 22px auto 0;
+      max-width: 340px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+      text-wrap: balance;
+    }
+
+    .tags {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin: 30px 0 34px;
+    }
+
+    .tag {
+      max-width: 100%;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.36);
+      border: 1px solid rgba(255,255,255,.68);
+      color: #7a686b;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .primary-btn,
+    .option,
+    .restart-btn {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      border-radius: 999px;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), opacity .25s var(--ease);
+    }
+
+    .primary-btn,
+    .restart-btn {
+      min-height: 58px;
+      padding: 0 24px;
+      background: linear-gradient(135deg, #d9a7a7, #b9797f);
+      color: #fffaf7;
+      font-size: 17px;
+      font-weight: 800;
+      box-shadow: 0 16px 34px rgba(185, 121, 127, .32);
+    }
+
+    .primary-btn {
+      animation: bounce 1.35s var(--ease) infinite;
+    }
+
+    .primary-btn:active,
+    .restart-btn:active,
+    .option:active {
+      transform: scale(.98);
+    }
+
+    .quiz-card {
+      min-height: 640px;
+      padding: 22px 18px 20px;
+    }
+
+    .progress-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .progress-text {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.42);
+      color: var(--rose-deep);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.42);
+      border: 1px solid rgba(255,255,255,.62);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose), var(--sage));
+      transition: width .46s var(--ease);
+    }
+
+    .question-wrap {
+      position: relative;
+      z-index: 1;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .34s var(--ease), transform .34s var(--ease);
+    }
+
+    .question-wrap.exiting {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .question-index {
+      color: var(--rose-deep);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .question-title {
+      min-height: 94px;
+      display: flex;
+      align-items: center;
+      font-size: clamp(23px, 6.4vw, 30px);
+      line-height: 1.34;
+      letter-spacing: 0;
+      color: #554548;
+      text-wrap: pretty;
+    }
+
+    .options {
+      display: grid;
+      gap: 13px;
+      margin-top: 24px;
+    }
+
+    .option {
+      min-height: 68px;
+      padding: 15px 16px;
+      border: 1px solid rgba(255,255,255,.74);
+      background: rgba(255,255,255,.42);
+      color: #67575a;
+      box-shadow: 0 12px 28px rgba(122, 104, 107, .10);
+      text-align: left;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.62);
+      box-shadow: 0 16px 34px rgba(122, 104, 107, .15);
+    }
+
+    .option.is-picked {
+      background: rgba(217, 167, 167, .38);
+      border-color: rgba(255,255,255,.9);
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.58);
+      color: var(--rose-deep);
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .option-copy {
+      min-width: 0;
+      font-size: 15px;
+      line-height: 1.52;
+      font-weight: 650;
+      word-break: break-word;
+    }
+
+    .result-card {
+      padding: 18px;
+    }
+
+    .share-card {
+      position: relative;
+      z-index: 1;
+      padding: 25px 20px 22px;
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: 30px;
+      background:
+        linear-gradient(150deg, rgba(255,255,255,.76), rgba(255,255,255,.38)),
+        radial-gradient(circle at 12% 0%, rgba(217,167,167,.24), transparent 35%);
+      box-shadow: 0 18px 42px rgba(122, 104, 107, .14);
+    }
+
+    .result-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--rose-deep);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .result-badge {
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.48);
+      border: 1px solid rgba(255,255,255,.68);
+      white-space: nowrap;
+    }
+
+    .result-title {
+      font-size: clamp(29px, 8vw, 40px);
+      line-height: 1.16;
+      color: #584447;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .result-name {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 650;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .meta {
+      min-width: 0;
+      padding: 13px 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.42);
+      border: 1px solid rgba(255,255,255,.64);
+    }
+
+    .meta-label {
+      display: block;
+      color: #a38386;
+      font-size: 11px;
+      font-weight: 850;
+      margin-bottom: 7px;
+    }
+
+    .meta-value {
+      display: block;
+      color: #5b4c4f;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .analysis {
+      padding: 17px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.4);
+      border: 1px solid rgba(255,255,255,.66);
+      color: #645255;
+      font-size: 15px;
+      line-height: 1.86;
+      text-align: justify;
+    }
+
+    .share-copy {
+      margin-top: 16px;
+      padding: 15px 16px;
+      border-radius: 22px;
+      background: rgba(185, 121, 127, .12);
+      color: #8e6065;
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 850;
+    }
+
+    .hint {
+      position: relative;
+      z-index: 1;
+      margin: 17px auto 16px;
+      color: rgba(122, 91, 96, .82);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+      animation: blink 1.2s ease-in-out infinite;
+    }
+
+    .restart-btn {
+      background: linear-gradient(135deg, #aeb9a3, #b9797f);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      45% { transform: translateY(-8px); }
+      60% { transform: translateY(-4px); }
+    }
+
+    @keyframes float {
+      from { transform: translate3d(0, 0, 0) rotate(0deg); }
+      to { transform: translate3d(10px, -18px, 0) rotate(9deg); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: .34; }
+      50% { opacity: 1; }
+    }
+
+    @media (max-width: 380px) {
+      .app {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .welcome-card {
+        padding: 28px 18px 24px;
+      }
+
+      .quiz-card,
+      .result-card {
+        padding: 15px;
+      }
+
+      .question-title {
+        min-height: 116px;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="petal one"></div>
+    <div class="petal two"></div>
+
+    <div class="shell">
+      <section class="screen active visible" id="welcomeScreen" aria-labelledby="welcomeTitle">
+        <div class="card welcome-card">
+          <div class="kicker">小红书女主剧本测评</div>
+          <h1 id="welcomeTitle">渣男绝缘体女主测试</h1>
+          <p class="subtitle">测测你的隐藏女主剧本：你是清醒搞钱大女主，还是正在觉醒的浪漫少女？</p>
+          <div class="tags" aria-label="封面标签">
+            <span class="tag">搞钱脑</span>
+            <span class="tag">恋爱脑</span>
+            <span class="tag">讨好型人格</span>
+            <span class="tag">清醒女主</span>
+            <span class="tag">渣男绝缘体</span>
+          </div>
+          <button class="primary-btn" type="button" id="startBtn">开始测试</button>
+        </div>
+      </section>
+
+      <section class="screen" id="quizScreen" aria-live="polite">
+        <div class="card quiz-card">
+          <div class="progress-head">
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-text" id="progressText">1/20</div>
+          </div>
+          <div class="question-wrap" id="questionWrap">
+            <div class="question-index" id="questionIndex">第 1 题</div>
+            <h2 class="question-title" id="questionTitle"></h2>
+            <div class="options" id="options"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="resultScreen" aria-live="polite">
+        <div class="card result-card">
+          <div class="share-card">
+            <div class="result-topline">
+              <span>渣男绝缘体女主测试</span>
+              <span class="result-badge" id="resultBadge">RESULT</span>
+            </div>
+            <h2 class="result-title" id="resultTitle"></h2>
+            <p class="result-name" id="resultName"></p>
+            <div class="meta-grid">
+              <div class="meta">
+                <span class="meta-label">中文名</span>
+                <span class="meta-value" id="resultChinese"></span>
+              </div>
+              <div class="meta">
+                <span class="meta-label">代表作</span>
+                <span class="meta-value" id="resultWork"></span>
+              </div>
+              <div class="meta">
+                <span class="meta-label">关键词</span>
+                <span class="meta-value" id="resultKeywords"></span>
+              </div>
+              <div class="meta">
+                <span class="meta-label">英文名</span>
+                <span class="meta-value" id="resultEnglish"></span>
+              </div>
+            </div>
+            <p class="analysis" id="resultAnalysis"></p>
+            <p class="share-copy" id="resultShare"></p>
+          </div>
+          <p class="hint">长按屏幕保存结果，分享给你的好姐妹吧～</p>
+          <button class="restart-btn" type="button" id="restartBtn">重新测试</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        title: "如果今天突然穿进青春剧第一集，你的出场镜头会是？",
+        options: [
+          { label: "A", text: "推门进场，全场自动扫描我的穿搭和气场", resultKey: "blair" },
+          { label: "B", text: "坐在角落安静观察，像在研究全校 NPC", resultKey: "wednesday" },
+          { label: "C", text: "抱着资料冲进教室，脑子里已经排好计划", resultKey: "hermione" },
+          { label: "D", text: "有点紧张，但还是对新朋友露出善意微笑", resultKey: "healer" }
+        ]
+      },
+      {
+        title: "周五晚上突然空出来，你最想怎么安排？",
+        options: [
+          { label: "A", text: "约朋友吃饭拍照，顺便把状态更新成“姐很好”", resultKey: "cher" },
+          { label: "B", text: "关灯窝着看电影，不回消息也不愧疚", resultKey: "wednesday" },
+          { label: "C", text: "整理计划、复盘本周，顺手把下周目标排满", resultKey: "moneyqueen" },
+          { label: "D", text: "写日记、听歌、发呆，给情绪找一个出口", resultKey: "rory" }
+        ]
+      },
+      {
+        title: "朋友哭着说自己又被渣男伤了，你会怎么反应？",
+        options: [
+          { label: "A", text: "先抱抱她，再帮她分析这男的到底哪里不行", resultKey: "healer" },
+          { label: "B", text: "直接冷脸：这种人不删留着过年吗？", resultKey: "coolgirl" },
+          { label: "C", text: "给她列一张“脱离上头期行动清单”", resultKey: "hermione" },
+          { label: "D", text: "陪她哭一会儿，因为你太懂那种心软了", resultKey: "rory" }
+        ]
+      },
+      {
+        title: "遇到喜欢的人，你最容易变成哪种状态？",
+        options: [
+          { label: "A", text: "表面稳得一批，其实已经在观察对方段位", resultKey: "blair" },
+          { label: "B", text: "喜欢归喜欢，但我不主动把底牌交出去", resultKey: "wednesday" },
+          { label: "C", text: "会悄悄研究对方喜好，但嘴上说“顺其自然”", resultKey: "awakening" },
+          { label: "D", text: "脑内已经自动播放 18 集青春恋爱剧", resultKey: "artist" }
+        ]
+      },
+      {
+        title: "别人误解你时，你第一反应是？",
+        options: [
+          { label: "A", text: "懒得解释，但会默默把这个人列入观察名单", resultKey: "wednesday" },
+          { label: "B", text: "当场说清楚，不给对方继续发挥的空间", resultKey: "coolgirl" },
+          { label: "C", text: "拿事实说话，让结果替我澄清", resultKey: "hermione" },
+          { label: "D", text: "先躲一会儿，等情绪慢慢消化", resultKey: "artist" }
+        ]
+      },
+      {
+        title: "如果你要给自己选一套“女主战袍”，你会选？",
+        options: [
+          { label: "A", text: "精致套装加漂亮配饰，气场必须在线", resultKey: "blair" },
+          { label: "B", text: "黑色系、冷感、少说话但很有存在感", resultKey: "wednesday" },
+          { label: "C", text: "干净利落的学院风，看起来就很靠谱", resultKey: "hermione" },
+          { label: "D", text: "温柔裙子或针织衫，像自带柔光滤镜", resultKey: "healer" }
+        ]
+      },
+      {
+        title: "如果给你一个秘密基地，你会把它布置成：",
+        options: [
+          { label: "A", text: "华丽衣帽间加私人会客厅，姐妹来了直接开香槟", resultKey: "blair" },
+          { label: "B", text: "黑色书房，安静到能听见钟声，谁都别来烦我", resultKey: "wednesday" },
+          { label: "C", text: "资料室、白板墙、满满书架，灵感和计划都要归档", resultKey: "moneyqueen" },
+          { label: "D", text: "柔软沙发、暖灯、香薰，允许自己彻底放松", resultKey: "healer" }
+        ]
+      },
+      {
+        title: "如果有人抢了你的功劳，你会怎么处理？",
+        options: [
+          { label: "A", text: "表面微笑，心里已经开始布局反击", resultKey: "blair" },
+          { label: "B", text: "直接指出来，不让对方装糊涂", resultKey: "coolgirl" },
+          { label: "C", text: "拿证据、流程和结果说话，谁也别想糊弄我", resultKey: "hermione" },
+          { label: "D", text: "会委屈一阵，但下一次一定提前保护自己", resultKey: "awakening" }
+        ]
+      },
+      {
+        title: "参加一个全是陌生人的聚会，你最像：",
+        options: [
+          { label: "A", text: "很快找到节奏，知道该和谁熟、该和谁保持距离", resultKey: "socialplayer" },
+          { label: "B", text: "安静站着也很有存在感，别人反而想靠近你", resultKey: "serena" },
+          { label: "C", text: "先观察全场，再决定自己要不要加入话题", resultKey: "wednesday" },
+          { label: "D", text: "有点慢热，但真诚起来很容易让人放下防备", resultKey: "healer" }
+        ]
+      },
+      {
+        title: "如果你的备忘录被公开，最可能出现什么内容？",
+        options: [
+          { label: "A", text: "精确到时间点的目标清单：搞钱、变美、社交安排", resultKey: "moneyqueen" },
+          { label: "B", text: "一些尖锐但非常真实的吐槽", resultKey: "wednesday" },
+          { label: "C", text: "长期计划、数据复盘、灵感库，像在经营人生公司", resultKey: "hermione" },
+          { label: "D", text: "没说出口的喜欢、遗憾和一堆小剧场", resultKey: "artist" }
+        ]
+      },
+      {
+        title: "如果突然收到一笔钱，你第一反应是？",
+        options: [
+          { label: "A", text: "先奖励自己，漂亮和快乐也是正经投资", resultKey: "cher" },
+          { label: "B", text: "存起来，安全感比即时快乐更重要", resultKey: "awakening" },
+          { label: "C", text: "分成几份：学习、储蓄、项目启动金，一个都不能乱", resultKey: "moneyqueen" },
+          { label: "D", text: "买点能让生活变柔软的小东西，比如香薰、书、花", resultKey: "healer" }
+        ]
+      },
+      {
+        title: "被人夸“你最近状态很好”，你会怎么想？",
+        options: [
+          { label: "A", text: "姐本来就值得被看见", resultKey: "cher" },
+          { label: "B", text: "谢谢，但我不会因此放松警惕", resultKey: "wednesday" },
+          { label: "C", text: "说明我的方法有效，继续优化", resultKey: "hermione" },
+          { label: "D", text: "表面淡定，心里偷偷开心很久", resultKey: "rory" }
+        ]
+      },
+      {
+        title: "当你发现自己开始内耗，你通常会：",
+        options: [
+          { label: "A", text: "换衣服、出门、见人，用行动把状态拉回来", resultKey: "cher" },
+          { label: "B", text: "直接切断让自己不舒服的人和事", resultKey: "coolgirl" },
+          { label: "C", text: "写下来、拆问题、找原因，直到它变成可解决事项", resultKey: "moneyqueen" },
+          { label: "D", text: "先 emo 一下，再慢慢哄自己恢复", resultKey: "artist" }
+        ]
+      },
+      {
+        title: "如果你的人生突然进入低谷期，你最可能靠什么翻盘？",
+        options: [
+          { label: "A", text: "野心和审美，我会重新把自己包装起来", resultKey: "blair" },
+          { label: "B", text: "边界感和狠心，该断的我不会一直拖", resultKey: "coolgirl" },
+          { label: "C", text: "自律和学习，我相信一件件做完就会变好", resultKey: "hermione" },
+          { label: "D", text: "感受力和爱，我不会因为受伤就变得麻木", resultKey: "artist" }
+        ]
+      },
+      {
+        title: "你最受不了别人怎么对你？",
+        options: [
+          { label: "A", text: "表面亲近，背后搞小动作", resultKey: "blair" },
+          { label: "B", text: "试图控制我、定义我、审判我", resultKey: "coolgirl" },
+          { label: "C", text: "不守规则、不讲逻辑，还要我配合", resultKey: "hermione" },
+          { label: "D", text: "忽冷忽热，让我一直猜他到底什么意思", resultKey: "rory" }
+        ]
+      },
+      {
+        title: "你理想中的亲密关系是什么样？",
+        options: [
+          { label: "A", text: "双方都优秀，互相欣赏，最好还能一起变强", resultKey: "moneyqueen" },
+          { label: "B", text: "给彼此空间，不黏腻，不消耗", resultKey: "wednesday" },
+          { label: "C", text: "稳定、靠谱、有计划，承诺不是嘴上说说", resultKey: "hermione" },
+          { label: "D", text: "真诚、浪漫、被坚定选择，不用假装不在乎", resultKey: "rory" }
+        ]
+      },
+      {
+        title: "面对一个很强的竞争对手，你会：",
+        options: [
+          { label: "A", text: "先研究她的优势，再找机会赢得更漂亮", resultKey: "blair" },
+          { label: "B", text: "不比较，我走我的路，但你别惹我", resultKey: "coolgirl" },
+          { label: "C", text: "拆解差距，补齐短板，用结果追上去", resultKey: "moneyqueen" },
+          { label: "D", text: "会焦虑，但也会被激发出一点“不服输”", resultKey: "awakening" }
+        ]
+      },
+      {
+        title: "你朋友圈最可能出现哪种内容？",
+        options: [
+          { label: "A", text: "精致照片、漂亮日常、偶尔一句姐很清醒", resultKey: "cher" },
+          { label: "B", text: "很少发，但一发就很有态度", resultKey: "coolgirl" },
+          { label: "C", text: "读书笔记、计划复盘、成长记录", resultKey: "hermione" },
+          { label: "D", text: "日落、歌单、碎碎念和一点点少女心", resultKey: "rory" }
+        ]
+      },
+      {
+        title: "如果给你一个人生关键词，你最想选：",
+        options: [
+          { label: "A", text: "掌控感", resultKey: "blair" },
+          { label: "B", text: "自由感", resultKey: "serena" },
+          { label: "C", text: "确定性", resultKey: "hermione" },
+          { label: "D", text: "被爱感", resultKey: "healer" }
+        ]
+      },
+      {
+        title: "如果你的青春剧迎来大结局，最后一个镜头会是？",
+        options: [
+          { label: "A", text: "你站在人群中央，终于拿回属于自己的主场", resultKey: "socialplayer" },
+          { label: "B", text: "你转身离开不适合的人和关系，背影又酷又清醒", resultKey: "coolgirl" },
+          { label: "C", text: "你完成目标，合上笔记本，知道下一章已经开始", resultKey: "moneyqueen" },
+          { label: "D", text: "你笑着看向远方，终于和过去的自己和解", resultKey: "artist" }
+        ]
+      }
+    ];
+
+    const results = {
+      hermione: {
+        title: "高标准学霸女主型",
+        englishName: "Hermione Granger",
+        chineseName: "赫敏·格兰杰",
+        work: "《哈利·波特》",
+        keywords: "理性、靠谱、努力、高标准",
+        analysis: "你像那种关键时刻永远能拿出方案的人。别人还在情绪崩溃，你已经开始查资料、列计划、找解决路径。你不是天生不累，只是习惯了把混乱整理成步骤。你真正迷人的地方不是“优秀”，而是你明明也会害怕，却还是愿意把事情一件件做好。",
+        share: "原来我不是太较真，我只是自带解决问题系统。"
+      },
+      blair: {
+        title: "精致野心女王型",
+        englishName: "Blair Waldorf",
+        chineseName: "布莱尔·沃尔多夫",
+        work: "《绯闻女孩》",
+        keywords: "体面、野心、审美、掌控感",
+        analysis: "你不是那种随便过过的人。你对关系、圈子、形象和人生都有自己的标准。你很会观察人，也知道什么时候该进攻，什么时候该退后。别人以为你只是爱漂亮，其实你是在用审美和秩序感经营自己的人生。你不是难搞，你只是很清楚：低配的人和事，不值得消耗你的女主剧本。",
+        share: "我承认，我就是有点野心，也有点贵。"
+      },
+      wednesday: {
+        title: "暗黑清醒冷感型",
+        englishName: "Wednesday Addams",
+        chineseName: "星期三·亚当斯",
+        work: "《星期三》",
+        keywords: "边界感、冷静、反骨、不讨好",
+        analysis: "你身上有一种“别来定义我”的气质。你不喜欢无效社交，也不爱被迫合群。你看起来冷，其实只是懒得对不值得的人浪费表情。你很适合做自己的精神领地守门员：谁能进来，谁该滚出去，你心里比谁都清楚。你的魅力在于，你不靠热闹证明自己存在。",
+        share: "不是我难接近，是我不想给所有人开放权限。"
+      },
+      cher: {
+        title: "甜美高配校花型",
+        englishName: "Cher Horowitz",
+        chineseName: "雪儿·霍洛维茨",
+        work: "《独领风骚》",
+        keywords: "自信、松弛、审美、社交感",
+        analysis: "你是那种很容易让气氛变亮的人。你有少女感，但不是傻白甜；你会撒娇，也会判断局势。你的优势是让人舒服，但你真正厉害的是知道如何把“可爱”变成一种软实力。你不是没有野心，只是你的野心长得比较漂亮。",
+        share: "谁说甜妹不能搞事业？我只是赢得比较好看。"
+      },
+      serena: {
+        title: "松弛感白月光型",
+        englishName: "Serena van der Woodsen",
+        chineseName: "瑟琳娜·范德伍德森",
+        work: "《绯闻女孩》",
+        keywords: "吸引力、自由、氛围感、天生主角",
+        analysis: "你身上有一种不费力的吸引力。你不一定最主动，但总能被注意到；你不一定说很多话，但别人会记得你的状态。你的课题是：别把所有人的喜欢都当成责任。你可以被喜欢，但不需要为每个人的期待买单。真正高级的松弛感，是允许自己被看见，也允许自己离开。",
+        share: "我不是故意吸引谁，我只是刚好在发光。"
+      },
+      rory: {
+        title: "浪漫敏感少女型",
+        englishName: "Rory Gilmore",
+        chineseName: "罗瑞·吉尔摩",
+        work: "《吉尔莫女孩》",
+        keywords: "共情、想象力、心软、深情",
+        analysis: "你是那种很容易被细节打动的人。一句话、一个眼神、一次没有说出口的告别，都可能在你心里循环很久。你不是矫情，你只是感受力太强。别人只经历一件事，你会在心里把它写成一整部电影。但请记住：你的浪漫很珍贵，不要随便交给不懂珍惜的人。",
+        share: "我不是恋爱脑，我只是比别人更容易听见心动。"
+      },
+      moneyqueen: {
+        title: "清醒搞钱大女主型",
+        englishName: "Career Queen",
+        chineseName: "搞钱女主",
+        work: "原创女主剧本",
+        keywords: "目标感、执行力、成长脑、事业心",
+        analysis: "你的人生底色是“我要变强”。你不太相信空口承诺，更相信能力、作品、存款和选择权。你可以感性，但不会一直沉在情绪里；你可以喜欢一个人，但不会为了谁放弃自己的人生主线。你最迷人的地方，是你一直在把自己从“想要”变成“拥有”。",
+        share: "爱情可以锦上添花，但搞钱才是我的主线任务。"
+      },
+      coolgirl: {
+        title: "反骨独立酷姐型",
+        englishName: "Cool Girl",
+        chineseName: "独立酷姐",
+        work: "原创女主剧本",
+        keywords: "自由、勇敢、生存力、不服输",
+        analysis: "你不是温室里的女主，你更像风里长出来的人。越是被质疑，你越想证明自己。越是没人兜底，你越会逼自己长出盔甲。你可能不擅长示弱，也不习惯求助，但你的生命力真的很强。你不是没有柔软，只是你把柔软藏得很深，只给真正安全的人看。",
+        share: "我不是不好惹，我只是再也不想被轻易拿捏。"
+      },
+      awakening: {
+        title: "乖乖女觉醒型",
+        englishName: "Awakening Girl",
+        chineseName: "觉醒少女",
+        work: "原创女主剧本",
+        keywords: "自律、克制、慢热、成长",
+        analysis: "你以前可能很在意“别人怎么看我”，也习惯把事情做对、把话说好、把关系维持体面。但现在的你，正在慢慢觉醒：原来听话不等于幸福，懂事也不等于被爱。你的女主剧本不是突然叛逆，而是一步步把人生选择权拿回来。",
+        share: "我不是变难搞了，我只是终于开始尊重自己。"
+      },
+      socialplayer: {
+        title: "高能社交玩家型",
+        englishName: "Social Player",
+        chineseName: "社交玩家",
+        work: "原创女主剧本",
+        keywords: "人际洞察、气场、策略、存在感",
+        analysis: "你很懂人，也很懂局。你能看出谁是真心，谁是表演，谁只是想从你这里拿点好处。你的优势是社交敏锐度高，知道如何用语言、形象和情绪节奏影响场面。但你真正要修炼的是：不必每一局都赢，有些局不参加，才是最高级的赢。",
+        share: "我不是心机，我只是看得比你早一点。"
+      },
+      healer: {
+        title: "温柔治愈光感型",
+        englishName: "Soft Healer",
+        chineseName: "治愈系女主",
+        work: "原创女主剧本",
+        keywords: "善意、共情、陪伴、稳定能量",
+        analysis: "你是那种会让人放松下来的人。你不一定锋芒很强，但你有一种很珍贵的稳定感。你能接住别人的情绪，也愿意给身边的人一点温柔。但你的课题是：别把“善良”用成“委屈自己”。真正成熟的温柔，是有边界的温柔。",
+        share: "我可以很温柔，但不代表我没有底线。"
+      },
+      artist: {
+        title: "破碎感艺术女主型",
+        englishName: "Story Girl",
+        chineseName: "故事感少女",
+        work: "原创女主剧本",
+        keywords: "敏感、故事感、情绪浓度、重生",
+        analysis: "你身上有一种很强的故事感。你可能经历过一些说不出口的低谷，也可能经常在热闹里突然感到孤独。但这并不代表你脆弱。相反，你的情绪深度、感受力和表达欲，都是很稀缺的天赋。你不是坏掉了，你只是还在重新长出新的自己。",
+        share: "我不是玻璃心，我只是拥有一颗太会感受的心。"
+      }
+    };
+
+    const welcomeScreen = document.querySelector("#welcomeScreen");
+    const quizScreen = document.querySelector("#quizScreen");
+    const resultScreen = document.querySelector("#resultScreen");
+    const startBtn = document.querySelector("#startBtn");
+    const restartBtn = document.querySelector("#restartBtn");
+    const progressText = document.querySelector("#progressText");
+    const progressBar = document.querySelector("#progressBar");
+    const questionWrap = document.querySelector("#questionWrap");
+    const questionIndex = document.querySelector("#questionIndex");
+    const questionTitle = document.querySelector("#questionTitle");
+    const optionsEl = document.querySelector("#options");
+
+    let currentIndex = 0;
+    let scores = {};
+    let bestKey = "";
+    let bestScore = 0;
+    let locked = false;
+
+    function switchScreen(from, to) {
+      from.classList.remove("visible");
+      window.setTimeout(() => {
+        from.classList.remove("active");
+        to.classList.add("active");
+        window.requestAnimationFrame(() => to.classList.add("visible"));
+      }, 300);
+    }
+
+    function resetState() {
+      currentIndex = 0;
+      bestKey = "";
+      bestScore = 0;
+      locked = false;
+      scores = Object.keys(results).reduce((acc, key) => {
+        acc[key] = 0;
+        return acc;
+      }, {});
+    }
+
+    function renderQuestion() {
+      const question = questions[currentIndex];
+      const currentNumber = currentIndex + 1;
+
+      questionWrap.classList.remove("exiting");
+      progressText.textContent = `${currentNumber}/${questions.length}`;
+      progressBar.style.width = `${(currentIndex / questions.length) * 100}%`;
+      questionIndex.textContent = `第 ${currentNumber} 题`;
+      questionTitle.textContent = question.title;
+      optionsEl.innerHTML = "";
+
+      question.options.forEach((option) => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.type = "button";
+        button.innerHTML = `
+          <span class="option-letter">${option.label}</span>
+          <span class="option-copy">${option.text}</span>
+        `;
+        button.addEventListener("click", () => chooseOption(option.resultKey, button));
+        optionsEl.appendChild(button);
+      });
+    }
+
+    function chooseOption(resultKey, button) {
+      if (locked) return;
+      locked = true;
+
+      button.classList.add("is-picked");
+      scores[resultKey] += 1;
+
+      if (scores[resultKey] > bestScore) {
+        bestScore = scores[resultKey];
+        bestKey = resultKey;
+      }
+
+      progressBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+
+      window.setTimeout(() => {
+        questionWrap.classList.add("exiting");
+      }, 120);
+
+      window.setTimeout(() => {
+        currentIndex += 1;
+
+        if (currentIndex >= questions.length) {
+          showResult();
+          return;
+        }
+
+        renderQuestion();
+        questionWrap.classList.remove("exiting");
+        locked = false;
+      }, 430);
+    }
+
+    function showResult() {
+      const result = results[bestKey] || results.hermione;
+
+      document.querySelector("#resultBadge").textContent = `${bestScore} 分命中`;
+      document.querySelector("#resultTitle").textContent = result.title;
+      document.querySelector("#resultName").textContent = `${result.englishName}｜${result.chineseName}`;
+      document.querySelector("#resultChinese").textContent = result.chineseName;
+      document.querySelector("#resultWork").textContent = result.work;
+      document.querySelector("#resultKeywords").textContent = result.keywords;
+      document.querySelector("#resultEnglish").textContent = result.englishName;
+      document.querySelector("#resultAnalysis").textContent = result.analysis;
+      document.querySelector("#resultShare").textContent = `截图分享文案：${result.share}`;
+
+      switchScreen(quizScreen, resultScreen);
+    }
+
+    startBtn.addEventListener("click", () => {
+      resetState();
+      renderQuestion();
+      switchScreen(welcomeScreen, quizScreen);
+    });
+
+    restartBtn.addEventListener("click", () => {
+      resetState();
+      renderQuestion();
+      switchScreen(resultScreen, quizScreen);
+    });
+  </script>
+</body>
+</html>
